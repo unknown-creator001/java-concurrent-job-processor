@@ -2,6 +2,10 @@
 
 Upper beginner · bounded asynchronous execution, backpressure, Future results, interruption, and safe shutdown.
 
+## Starter branch
+
+Implement the TODOs before consulting the reference. Tests intentionally fail until complete.
+
 ## Learning workflow
 
 Use **starter** to implement the commented TODOs independently. **main** is the full reference. Read LEARNING.md and practice each milestone before looking at the solution. The supplied tests compile in starter but intentionally fail until implementation.

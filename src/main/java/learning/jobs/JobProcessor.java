@@ -23,16 +23,8 @@ public final class JobProcessor implements AutoCloseable {
      * not the finished result; get() waits. Each result is independently immutable.
      */
     public <T> Future<Result<T>> submit(String id,Callable<T> task){
-        if(id==null||id.isBlank()||task==null)throw new IllegalArgumentException("Job ID and task required");
-        return executor.submit(()->{
-            try{return new Result<>(id,true,task.call(),null);}
-            catch(InterruptedException e){
-                // Preserve the signal; the task terminates instead of pretending success.
-                Thread.currentThread().interrupt();throw e;
-            }catch(Exception e){
-                return new Result<>(id,false,null,e.getClass().getSimpleName());
-            }
-        });
+        // TODO: Validate and execute a Callable through a bounded executor; return immutable result, respect interruption.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 
     /** Snapshot metrics are approximate while other threads change the pool. */
@@ -44,13 +36,8 @@ public final class JobProcessor implements AutoCloseable {
      * queued futures. Never wait indefinitely on a worker that ignores interruption.
      */
     @Override public void close(){
-        executor.shutdown();
-        try{
-            if(!executor.awaitTermination(2,TimeUnit.SECONDS))cancelQueued(executor.shutdownNow());
-        }catch(InterruptedException e){
-            cancelQueued(executor.shutdownNow());
-            Thread.currentThread().interrupt();
-        }
+        // TODO: Stop acceptance, await briefly, cancel pending tasks and preserve interruption.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 
     private static void cancelQueued(List<Runnable> tasks){
